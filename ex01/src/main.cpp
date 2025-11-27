@@ -9,7 +9,7 @@ int	main(void)
 
 	scav.guardGate();
 	scav.attack("target");
-	// scav.beRepaired(2);
+	scav.beRepaired(2);
 	// test2.attack("barsch");
 	// test2.attack("himmel");
 	// test1.takeDamage(2);

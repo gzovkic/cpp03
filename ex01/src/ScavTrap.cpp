@@ -1,32 +1,34 @@
 #include "ScavTrap.hpp"
 
 ScavTrap::ScavTrap()
-	: _name("default"), _hitPoints(100), _energyPoints(50), _attackDamage(10)
+	: ClapTrap("default")
 {
+	this->_hitPoints = 100;
+	this->_energyPoints = 50;
+	this->_attackDamage = 10;
 	std::cout 	<< BOLD << "ScavTrap default constructor called"
 				<< RESET << std::endl;
 };
 
 ScavTrap::ScavTrap(std::string name)
-	: _name(name), _hitPoints(100), _energyPoints(50), _attackDamage(10)
+	: ClapTrap(name)
 {
+	this->_hitPoints = 100;
+	this->_energyPoints = 50;
+	this->_attackDamage = 10;
 	std::cout 	<< BOLD << "ScavTrap constructor called"
 				<< RESET << std::endl;
 };
 
 ScavTrap::ScavTrap(ScavTrap& other)
-	: _name(other._name), _hitPoints(other._hitPoints),
-	_energyPoints(other._energyPoints), _attackDamage(other._attackDamage)
+	: ClapTrap(other)
 {
-	std::cout << "ScavTrap " << _name << " copy-constructed." << std::endl;
+	std::cout << "ScavTrap " << this->_name << " copy-constructed." << std::endl;
 }
 
 ScavTrap& ScavTrap::operator=(ScavTrap& other)
 {
-	this->_name = other._name;
-	this->_hitPoints = other._hitPoints;
-	this->_energyPoints = other._energyPoints;
-	this->_attackDamage = other._attackDamage;
+	ClapTrap::operator=(other);
 	std::cout << "ScavTrap " << _name << " assigned." << std::endl;
 	return *this;
 }
